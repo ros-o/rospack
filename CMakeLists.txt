@@ -3,8 +3,7 @@ project(rospack)
 
 find_package(catkin REQUIRED COMPONENTS cmake_modules)
 find_package(Boost REQUIRED COMPONENTS filesystem program_options system)
-set(Python_ADDITIONAL_VERSIONS "${PYTHON_VERSION_MAJOR}.${PYTHON_VERSION_MINOR}")
-find_package(PythonLibs "${PYTHON_VERSION_MAJOR}.${PYTHON_VERSION_MINOR}" REQUIRED)
+find_package(Python "${PYTHON_VERSION_MAJOR}.${PYTHON_VERSION_MINOR}" REQUIRED COMPONENTS Development)
 find_package(TinyXML2 REQUIRED)
 
 set(package_libraries rospack)
@@ -36,7 +35,7 @@ add_library(rospack
 )
 target_link_libraries(rospack ${TinyXML2_LIBRARIES} ${Boost_LIBRARIES})
 if(NOT APPLE)
-  target_link_libraries(rospack ${PYTHON_LIBRARIES})
+  target_link_libraries(rospack Python::Python)
 else()
   set_target_properties(rospack PROPERTIES LINK_FLAGS "-undefined dynamic_lookup")
 endif()
